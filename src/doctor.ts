@@ -28,7 +28,7 @@ async function defaultModelProbe(
       model: config.geminiModel,
       messages: [{ role: "user", content: "Reply with OK only." }],
       maxOutputTokens: 16,
-    });
+    } as any);
     const text = typeof response.content === "string"
       ? response.content.trim()
       : "response received";

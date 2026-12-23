@@ -408,6 +408,18 @@ export async function runIssueWorkflow(
       : await runner.run(workflowDef.workflow, runInput);
   } catch (error) {
     const errMsg = error instanceof Error ? error.message : String(error);
+    const isAborted = options.signal?.aborted === true || errMsg.includes("aborted") || errMsg.includes("abort");
+    if (isAborted) {
+      options.logger.log("system", `Workflow for ${activeIssue.key} aborted by signal; keeping checkpoint for resume.`);
+      return {
+        status: "failed",
+        issueKey: activeIssue.key,
+        issue: activeIssue,
+        resumed: resuming,
+        retryable: true,
+        error: "aborted",
+      };
+    }
     const retryable = lastFixer?.retryable === true;
     options.stateStore.clearCheckpoint();
     options.stateStore.recordOutcome(

@@ -1,5 +1,6 @@
 import { collectSecrets, loadConfig } from "./config.ts";
 import { formatDoctorReport, runDoctor } from "./doctor.ts";
+import { CrewLogger } from "./logger.ts";
 import { runShift } from "./shift.ts";
 import { generateMorningReport } from "./report.ts";
 import {

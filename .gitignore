@@ -2,5 +2,9 @@ node_modules/
 .env*
 !.env.example
 work/
+runs/state.json
+runs/checkpoint.json
+runs/fixer-pid.json
+runs/*.tmp
 .omega/
 .DS_Store

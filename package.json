@@ -3,12 +3,17 @@
   "version": "1.0.0",
   "description": "**You build with AI all day. The night shift reviews it while you sleep.**",
   "main": "index.js",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
   "scripts": {
     "once": "node --env-file-if-exists=.env src/cli.ts once",
     "shift": "node --env-file-if-exists=.env src/cli.ts shift",
     "report": "node --env-file-if-exists=.env src/cli.ts report",
     "doctor": "node --env-file-if-exists=.env src/cli.ts doctor",
-    "test": "node --test tests/*.test.ts"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-timeout=60000 tests/*.test.ts"
   },
   "repository": {
     "type": "git",
