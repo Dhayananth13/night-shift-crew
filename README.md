@@ -75,10 +75,8 @@ Look for `Resuming unfinished workflow` with the same issue ID.
 
 ## The app being cleaned
 
-[BharathPulse-AI](https://github.com/Dhayananth13/BharathPulse-AI) existed
-before this hackathon. The original work is by
-[Nagaraj1399](https://github.com/Nagaraj1399/BharathPulse-AI). It is the
-patient, not the entry. The entry is the crew in this repo.
+[BharathPulse-AI](https://github.com/Dhayananth13/BharathPulse-AI) is my
+earlier project, built before this hackathon. It is the patient, not the entry. The entry is the crew in this repo.
 
 ## Known limits
 
