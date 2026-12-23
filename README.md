@@ -19,4 +19,4 @@ patient, not the entry. The entry is the crew in this repo.
 ## AI tools used
 
 - **Tirion**: main coding agent for this repo, and the Fixer inside the crew
-- **Claude**: planning, `SPEC.md`, `setup-mac.sh` and this starter README
+- **Claude**: planning, `SPEC.md`, `setup-mac.sh`, code review and small fixes, and this starter README

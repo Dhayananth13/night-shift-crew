@@ -148,6 +148,7 @@ export function isForbiddenPath(filePath: string): boolean {
     base === "sonar-project.properties" ||
     base.startsWith("tsconfig") && base.endsWith(".json") ||
     base.includes(".config.") ||
+    base.endsWith("config.json") ||
     base.startsWith(".eslintrc") ||
     base.startsWith("eslint.config") ||
     base.startsWith(".prettierrc") ||

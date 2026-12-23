@@ -27,7 +27,7 @@ export function loadConfig(
   env: NodeJS.ProcessEnv = process.env,
   rootDir: string = process.cwd(),
 ): CrewConfig {
-  const rawModel = env.GEMINI_MODEL?.trim() || "google:gemini-3.1-flash-lite";
+  const rawModel = env.GEMINI_MODEL?.trim() || "google:gemini-3.5-flash-lite";
   const geminiModel = rawModel.includes(":") ? rawModel : `google:${rawModel}`;
 
   return {
@@ -52,7 +52,7 @@ export function loadConfig(
     failureCooldownMin: parseNonNegativeNumber(env.FAILURE_COOLDOWN_MIN, 30),
     maxDiffLines: Math.max(1, Math.floor(parsePositiveNumber(env.MAX_DIFF_LINES, 150))),
     issuesFixturePath: env.ISSUES_FIXTURE?.trim() || "",
-    tirionModel: env.TIRION_MODEL?.trim() || "google/gemini-3.1-flash-lite",
+    tirionModel: env.TIRION_MODEL?.trim() || "gemini-3.5-flash-lite",
   };
 }
 

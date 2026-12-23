@@ -50,13 +50,22 @@ export interface RunIssueWorkflowOptions {
   readonly onCheckpointSaved?: (saved: SavedCheckpoint) => void;
 }
 
-function asSonarIssue(value: unknown, fallback: SonarIssue): SonarIssue {
-  if (typeof value !== "object" || value === null) {
-    return fallback;
+/** Omega hands a tool step the previous step's result as { ok, name, content }. */
+function stepContent(input: unknown): Record<string, unknown> {
+  if (typeof input !== "object" || input === null) {
+    return {};
   }
-  const obj = value as Partial<SonarIssue>;
-  if (typeof obj.key !== "string" || typeof obj.rule !== "string") {
-    return fallback;
+  const obj = input as Record<string, unknown>;
+  const content = obj.content;
+  return typeof content === "object" && content !== null
+    ? (content as Record<string, unknown>)
+    : obj;
+}
+
+function requireSonarIssue(value: unknown): SonarIssue {
+  const obj = value as Partial<SonarIssue> | null | undefined;
+  if (typeof obj?.key !== "string" || typeof obj.rule !== "string") {
+    throw new Error("The previous step did not pass on the selected issue.");
   }
   return obj as SonarIssue;
 }
@@ -184,8 +193,8 @@ function buildWorkflowArtifacts(
     description: "Run lint, test, build and diff checks. Rejects on non-zero exit codes or policy violations.",
     inputSchema: { type: "object", additionalProperties: true },
     execute: async (input) => {
-      const raw = input as { issue?: unknown; fixer?: unknown };
-      const issue = asSonarIssue(raw.issue, topCandidate);
+      const raw = stepContent(input);
+      const issue = requireSonarIssue(raw.issue);
       options.onIssueSelected(issue);
 
       const checker = await runChecker(issue, options.config, options.logger, options.signal);
@@ -204,8 +213,8 @@ function buildWorkflowArtifacts(
     description: "If accepted, commit, push branch, and open or reuse a PR. If rejected, discard branch.",
     inputSchema: { type: "object", additionalProperties: true },
     execute: async (input) => {
-      const raw = input as { issue?: unknown; checker?: unknown };
-      const issue = asSonarIssue(raw.issue, topCandidate);
+      const raw = stepContent(input);
+      const issue = requireSonarIssue(raw.issue);
       const checker = asCheckerResult(raw.checker);
       options.onIssueSelected(issue);
 
@@ -408,7 +417,7 @@ export async function runIssueWorkflow(
       : await runner.run(workflowDef.workflow, runInput);
   } catch (error) {
     const errMsg = error instanceof Error ? error.message : String(error);
-    const isAborted = options.signal?.aborted === true || errMsg.includes("aborted") || errMsg.includes("abort");
+    const isAborted = options.signal?.aborted === true;
     if (isAborted) {
       options.logger.log("system", `Workflow for ${activeIssue.key} aborted by signal; keeping checkpoint for resume.`);
       return {
@@ -487,7 +496,7 @@ export async function runIssueWorkflow(
     };
   }
 
-  const accepted = lastChecker?.accepted === true && lastPublish?.action === "published";
+  const accepted = lastPublish?.action === "published";
   const prRecord = accepted && lastPublish?.prUrl && lastPublish.prNumber !== undefined
     ? {
         issueKey: activeIssue.key,
