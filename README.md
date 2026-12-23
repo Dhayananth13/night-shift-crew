@@ -87,7 +87,7 @@ earlier project, built before this hackathon. It is the patient, not the entry. 
 ## AI tools used
 
 - **Tirion**: main coding agent for this repo, and the Fixer inside the crew
-- **Claude**: planning, `SPEC.md`, `setup-mac.sh`, code review, bug fixes,
+- **An AI assistant**: planning, `SPEC.md`, `setup-mac.sh`, code review, bug fixes,
   the workflow tests and this README
 - **Gemini 3.5 Flash Lite and Gemini Helium**: the models behind Tirion and the
   Planner
