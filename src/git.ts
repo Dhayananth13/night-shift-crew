@@ -267,7 +267,7 @@ export async function getWorkingDiffSummary(cwd: string): Promise<DiffSummary> {
     }
   }
 
-  const allFiles = [...files].sort();
+  const allFiles = [...files].sort((a, b) => a.localeCompare(b));
   const forbiddenFiles = allFiles.filter(isForbiddenPath);
 
   return {

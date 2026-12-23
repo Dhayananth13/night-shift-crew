@@ -33,7 +33,7 @@ fi
 echo "2. Tirion"
 export PATH="$HOME/.local/bin:$PATH"
 if ! command -v tirion >/dev/null 2>&1; then
-  curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh
+  curl --proto '=https' --proto-redir '=https' -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh
 fi
 command -v tirion >/dev/null 2>&1 || { echo "Tirion did not install."; exit 1; }
 ok "tirion"
@@ -41,7 +41,7 @@ ok "tirion"
 echo "3. Omega"
 [ -f package.json ] || npm init -y >/dev/null
 npm pkg set type=module
-npm install --no-audit --no-fund @future-agi/omega-core || exit 1
+npm install --ignore-scripts --no-audit --no-fund @future-agi/omega-core || exit 1
 ok "omega-core"
 
 echo "4. App to clean"
@@ -49,7 +49,7 @@ mkdir -p work
 if [ ! -d work/target/.git ]; then
   git clone https://github.com/Dhayananth13/BharathPulse-AI.git work/target || exit 1
 fi
-if ! (cd work/target && npm install --no-audit --no-fund && npm test); then
+if ! (cd work/target && npm install --ignore-scripts --no-audit --no-fund && npm test); then
   echo "The target app did not install or its tests failed."
   exit 1
 fi
